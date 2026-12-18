@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Palette2 - Rotary Monitor</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><i></i><i></i><i></i>Palette2</div>
+      <div id="status" role="status">Disconnected</div>
+      <button id="connect">Connect MIDI</button>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Rotary Monitor</h1>
+        <button id="reset" class="plain" title="Reset the display only">
+          <svg viewBox="0 0 24 24"><path d="M3 4v7h7M3 11a9 9 0 1 1 2 7"/></svg>
+          Reset display
+        </button>
+      </div>
+      <section id="pads" aria-label="Rotary controls"></section>
+      <template id="dial-template">
+        <div class="pad">
+          <span>
+            <span class="name"></span>
+            <button class="push" aria-pressed="false">Push</button>
+          </span>
+          <svg viewBox="-50 -50 100 100" tabindex="0" role="spinbutton">
+            <g class="ticks" stroke="currentColor" stroke-width="1.4"></g>
+            <circle r="37"/>
+            <path class="needle" d="M0 -35V-13" stroke-width="5"/>
+          </svg>
+          <span><span class="cc"></span><span class="number"></span></span>
+        </div>
+      </template>
+      <section class="readout" aria-label="Latest input">
+        <strong><svg viewBox="0 0 24 24"><path d="M0 12h6l4-10 5 20 3-10h6"/></svg>Last event</strong>
+        <output id="event">No input yet</output>
+        <span>Channel <b id="channel">--</b></span>
+        <span>Value <b id="value">--</b></span>
+      </section>
+      <footer>
+        <label>Encoder
+          <select id="mode">
+            <option value="wrap">Wrapping CC</option>
+            <option value="signed">Relative +1 / 127</option>
+            <option value="offset">Relative 65 / 63</option>
+            <option value="sign">Relative 1 / 65</option>
+          </select>
+        </label>
+        <span id="hint" role="status">Drag to rotate. Hold PUSH or keys 1, 2, 3 to press.</span>
+        <button class="plain" id="learn" hidden>Learn presses</button>
+      </footer>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

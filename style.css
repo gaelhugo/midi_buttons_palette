@@ -1,0 +1,148 @@
+:root {
+  --ink: #11110f;
+  --paper: #f6f5ed;
+  --line: 2px solid var(--ink);
+  --display: 'Space Grotesk Variable', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 14px 'IBM Plex Mono', monospace;
+}
+* { box-sizing: border-box }
+body { max-width: 1500px; margin: auto; padding: 0 5vw 36px }
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible { outline: 3px dashed black; outline-offset: 6px }
+header, .brand, #status, .heading, .plain, .pad > span, .readout, strong, footer {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: 26px 0;
+  border-bottom: var(--line);
+  gap: 28px;
+}
+.brand {
+  margin-right: auto;
+  font: 700 32px var(--display);
+  letter-spacing: -.075em;
+}
+.brand i {
+  width: .25em;
+  height: .86em;
+  margin-left: .1em;
+  transform: skew(-15deg);
+  background: currentColor;
+}
+.brand i:last-child { margin-right: .45em }
+#status, #connect, .pad, .readout, .plain {
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+#status, .plain { font-size: 13px; gap: 10px }
+#status::before {
+  content: '';
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  background: #aaa9a2;
+  border: 1.5px solid;
+}
+#status.online::before { background: #3bea69 }
+#connect { padding: 14px 20px; background: var(--ink); color: var(--paper) }
+#connect::after { content: '\2197'; margin-left: 16px }
+#connect:hover { background: #393935 }
+.heading, footer, .pad > span { justify-content: space-between }
+.heading { margin: clamp(42px, 8vh, 94px) 0 32px; align-items: end }
+h1 {
+  margin: 0;
+  font: 700 clamp(44px, 6.3vw, 96px)/1 var(--display);
+  letter-spacing: -.06em;
+  word-spacing: .06em;
+}
+.plain { padding: 8px 0 }
+.plain:hover { text-decoration: underline }
+.plain svg, strong svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.3 }
+#pads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw }
+.pad {
+  background: #7588ff;
+  border: 3px solid;
+  box-shadow: 6px 6px var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  aspect-ratio: 1.07;
+  padding: clamp(16px, 1.8vw, 30px);
+  touch-action: none;
+  user-select: none;
+  cursor: ns-resize;
+}
+.pad:nth-child(2) { background: #ff592f }
+.pad:nth-child(3) { background: #ffda35 }
+.pad > span { width: 100% }
+.pad > span:first-child { font-size: clamp(15px, 1.35vw, 21px); letter-spacing: .02em }
+.push {
+  font-size: 12px;
+  text-transform: uppercase;
+  border: var(--line);
+  padding: 5px 10px;
+  touch-action: none;
+}
+.learning .push { background: var(--paper); box-shadow: 3px 3px var(--ink) }
+.pressed .push { color: var(--paper); background: var(--ink); box-shadow: none }
+.pressed circle { fill: var(--paper); stroke: var(--ink); stroke-width: 3 }
+.pressed .needle { stroke: var(--ink) }
+#learn { white-space: nowrap; color: var(--ink); text-decoration: underline }
+.pad svg { width: 60%; fill: currentColor; pointer-events: none }
+.needle { stroke: var(--paper) }
+.number { font-size: clamp(22px, 2.5vw, 40px); line-height: 1; letter-spacing: -.05em }
+.active .number { text-decoration: underline }
+.readout {
+  margin-top: 46px;
+  border-block: var(--line);
+  padding: 23px 0;
+  gap: 3vw;
+}
+strong { gap: 12px; font-weight: 500 }
+strong svg { width: 24px }
+output { margin-right: auto; color: #55554f }
+b { display: inline-block; min-width: 3ch; margin-left: 10px; text-align: right }
+footer { font-size: 13px; color: #55554f; margin-top: 20px; gap: 12px; flex-wrap: wrap }
+select { font: inherit; background: transparent; border: var(--line); padding: 6px; color: var(--ink) }
+[hidden] { display: none }
+@media (max-width: 760px) {
+  header { gap: 12px; padding: 18px 0; flex-wrap: wrap }
+  .brand { font-size: 24px }
+  #status, .plain, #connect, .readout, footer { font-size: 11px }
+  #connect { padding: 11px }
+  #connect::after { margin-left: 6px }
+  .heading { margin: 28px 0 18px; align-items: center }
+  h1 { font-size: 7vw }
+  .plain { gap: 4px }
+  .plain svg { width: 14px }
+  #pads { grid-template-columns: 1fr; gap: 16px }
+  .pad {
+    aspect-ratio: auto;
+    height: clamp(110px, 17svh, 160px);
+    position: relative;
+    border-width: 2px;
+    box-shadow: 4px 4px var(--ink);
+    font-size: 12px;
+  }
+  .pad svg { position: absolute; height: 78%; width: 31%; top: 11% }
+  .readout { margin-top: 28px; display: grid; grid-template-columns: auto auto; padding: 14px 0 }
+  output, .readout span:last-child { justify-self: end; margin: 0 }
+  strong { gap: 6px }
+  strong svg { width: 18px }
+  footer { margin-top: 12px }
+}
+@media (max-width: 480px) {
+  #status { order: 3; width: 100%; gap: 6px }
+  .plain { letter-spacing: 0; font-size: 10px }
+}
